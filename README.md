@@ -8,15 +8,16 @@ A portfolio and blog block theme for developers. Every project and post gets a g
 
 ## Try it
 
-1. Clone this repository into `wp-content/themes/sudofolio`.
-2. Activate Sudofolio under Appearance, Themes.
-3. Create a category with the slug `projects` and add your projects to it as posts.
+Download `sudofolio.zip` from the [latest release](https://github.com/faisalahammad/sudofolio/releases/latest) and upload it under Appearance, Themes, Add New. Then create a category with the slug `projects` and add your projects to it as posts.
 
-## Build the zip
+## Work on it
 
 ```sh
-git archive --format=zip --prefix=sudofolio/ -o sudofolio.zip HEAD
+npm install
+npm start
 ```
+
+This opens the theme in a local WordPress with sample content. See [CONTRIBUTING.md](CONTRIBUTING.md) for tests, coding standards and releases.
 
 ## License
 
