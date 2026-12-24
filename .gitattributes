@@ -7,6 +7,8 @@
 .gitignore export-ignore
 README.md export-ignore
 .github export-ignore
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
 CONTRIBUTING.md export-ignore
 bin export-ignore
 tests export-ignore
