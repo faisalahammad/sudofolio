@@ -4,3 +4,6 @@ node_modules/
 vendor/
 *.log
 *.zip
+dist/
+playwright-report/
+test-results/
