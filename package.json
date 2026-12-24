@@ -8,14 +8,15 @@
 	},
 	"scripts": {
 		"start": "wp-playground-cli server --port=9400 --login --mount=.:/wordpress/wp-content/themes/sudofolio --mount=./tests:/tests --blueprint=tests/blueprint.json",
-		"build": "node bin/build.js",
+		"build": "npm run check-version && node bin/build.js",
 		"check-version": "node bin/check-version.js",
-		"pretest": "npm run check-version && npm run build",
+		"pretest": "npm run build",
 		"test": "playwright test"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "^1.66.1",
-		"@wp-playground/cli": "^3.1.72"
+		"@wp-playground/cli": "^3.1.72",
+		"fflate": "^0.8.4"
 	}
 }

@@ -1,6 +1,7 @@
 /**
- * Copies only the files that ship with the theme to dist/sudofolio.
+ * Builds dist/sudofolio and dist/sudofolio.zip with only the files that ship with the theme.
  */
+const { zipSync } = require( 'fflate' );
 const fs = require( 'node:fs' );
 const path = require( 'node:path' );
 
@@ -32,4 +33,14 @@ for ( const name of shipped ) {
 	} );
 }
 
-console.log( 'Built dist/sudofolio' );
+const files = {};
+const names = fs.readdirSync( target, { recursive: true } ).sort();
+for ( const name of names ) {
+	const file = path.join( target, name );
+	if ( fs.statSync( file ).isFile() ) {
+		files[ `sudofolio/${ name.split( path.sep ).join( '/' ) }` ] = fs.readFileSync( file );
+	}
+}
+fs.writeFileSync( `${ target }.zip`, zipSync( files, { level: 9 } ) );
+
+console.log( `Built dist/sudofolio.zip with ${ Object.keys( files ).length } files` );
