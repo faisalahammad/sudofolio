@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="Sudofolio">
+	<description>WordPress coding standards and PHP compatibility for Sudofolio.</description>
+
+	<file>.</file>
+	<exclude-pattern>/dist/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.7"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Patterns mix PHP into block markup, where extra line breaks would change the content. -->
+	<rule ref="Squiz.PHP.EmbeddedPhp">
+		<exclude-pattern>/patterns/*</exclude-pattern>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="sudofolio"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="sudofolio"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
