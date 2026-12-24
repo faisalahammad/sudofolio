@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+
+# Keep repository files out of the theme zip made by "git archive".
+.gitattributes export-ignore
+.gitignore export-ignore
+README.md export-ignore
