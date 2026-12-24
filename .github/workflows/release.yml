@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish the theme zip
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node bin/check-version.js "$GITHUB_REF_NAME"
+      - run: node bin/check-version.js "$GITHUB_REF_NAME" --notes > notes.md
+      - run: npm run build
+      - run: cd dist && zip -rq sudofolio.zip sudofolio
+      - run: gh release create "$GITHUB_REF_NAME" dist/sudofolio.zip --repo "$GITHUB_REPOSITORY" --title "Sudofolio ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
