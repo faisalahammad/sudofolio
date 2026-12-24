@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Paper",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"name": "Base",
+					"slug": "base",
+					"color": "#FFFFFF"
+				},
+				{
+					"name": "Contrast",
+					"slug": "contrast",
+					"color": "#141414"
+				},
+				{
+					"name": "Muted",
+					"slug": "muted",
+					"color": "#575757"
+				},
+				{
+					"name": "Surface",
+					"slug": "surface",
+					"color": "#EAEAEA"
+				},
+				{
+					"name": "Ink",
+					"slug": "ink",
+					"color": "#141414"
+				},
+				{
+					"name": "Coral",
+					"slug": "accent-1",
+					"color": "#FFB3A1"
+				},
+				{
+					"name": "Sky",
+					"slug": "accent-2",
+					"color": "#B9DCF5"
+				},
+				{
+					"name": "Butter",
+					"slug": "accent-3",
+					"color": "#F6E08A"
+				},
+				{
+					"name": "Mint",
+					"slug": "accent-4",
+					"color": "#BFE3C6"
+				},
+				{
+					"name": "Violet",
+					"slug": "accent-5",
+					"color": "#DCCBF2"
+				}
+			]
+		}
+	}
+}
