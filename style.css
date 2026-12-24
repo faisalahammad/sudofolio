@@ -14,3 +14,164 @@ Tags: portfolio, blog, one-column, two-columns, grid-layout, block-patterns, blo
 
 Sudofolio is distributed under the terms of the GNU GPL.
 */
+
+/* Base
+--------------------------------------------- */
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+a {
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.16em;
+}
+
+a:hover {
+	text-decoration-thickness: 4px;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+	outline: 3px solid currentcolor;
+	outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+:not(pre) > code,
+kbd {
+	background-color: var(--wp--preset--color--surface);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.88em;
+	padding: 0.1em 0.35em;
+}
+
+.wp-block-code {
+	overflow-x: auto;
+}
+
+.wp-block-code code {
+	overflow-wrap: normal;
+	white-space: pre;
+}
+
+/* The header, main content and footer sit directly against each other. */
+.wp-site-blocks > * {
+	margin-block-start: 0;
+}
+
+/* Symbols
+--------------------------------------------- */
+
+.sudofolio-accent-1 {
+	background-color: var(--wp--preset--color--accent-1);
+}
+
+.sudofolio-accent-2 {
+	background-color: var(--wp--preset--color--accent-2);
+}
+
+.sudofolio-accent-3 {
+	background-color: var(--wp--preset--color--accent-3);
+}
+
+.sudofolio-accent-4 {
+	background-color: var(--wp--preset--color--accent-4);
+}
+
+.sudofolio-accent-5 {
+	background-color: var(--wp--preset--color--accent-5);
+}
+
+.wp-block-post-featured-image.is-style-sudofolio-cover {
+	height: clamp(15rem, 30vw, 27.5rem);
+	width: 100%;
+}
+
+.wp-block-post-featured-image.is-style-sudofolio-tile {
+	flex: none;
+	height: 4.5rem;
+	width: 4.5rem;
+}
+
+.wp-block-post-featured-image[class*="is-style-sudofolio-"] :where(a, img) {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.sudofolio-symbol {
+	align-items: center;
+	color: var(--wp--preset--color--ink);
+	container-type: size;
+	display: flex;
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 700;
+	justify-content: center;
+	line-height: 1;
+	overflow: hidden;
+}
+
+.sudofolio-symbol__glyph {
+	font-size: min(82cqh, 54cqw);
+	letter-spacing: -0.04em;
+	margin-top: var(--sudofolio-shift, 0);
+	white-space: pre;
+}
+
+.sudofolio-symbol__glyph.is-single {
+	font-size: min(92cqh, 100cqw);
+}
+
+.is-style-sudofolio-tile .sudofolio-symbol__glyph {
+	font-size: min(50cqh, 50cqw);
+}
+
+/* Symbol panel: a colored area with text on one side and the symbol on the other. */
+.wp-block-group.is-style-sudofolio-panel {
+	color: var(--wp--preset--color--ink);
+	padding: var(--wp--preset--spacing--50);
+}
+
+.is-style-sudofolio-panel .sudofolio-symbol {
+	background-color: transparent;
+}
+
+/* Curly braces
+--------------------------------------------- */
+
+.wp-block-group.is-style-sudofolio-braces {
+	align-items: center;
+	display: grid;
+	gap: clamp(0.6rem, 2.4vw, 2.5rem);
+	grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.is-style-sudofolio-braces::before,
+.is-style-sudofolio-braces::after {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(11.8rem, 36vw, 32.5rem);
+	font-weight: 400;
+	line-height: 1;
+	margin-top: -0.12em;
+}
+
+.is-style-sudofolio-braces::before {
+	content: "{";
+	content: "{" / "";
+}
+
+.is-style-sudofolio-braces::after {
+	content: "}";
+	content: "}" / "";
+}
+
+.is-style-sudofolio-braces > * {
+	margin-block: 0;
+}

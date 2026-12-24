@@ -1,0 +1,12 @@
+/*
+ * Editor only. Posts without a featured image show a sample symbol here,
+ * because the real one is chosen when the page is viewed.
+ */
+
+.wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) {
+	background-color: var(--wp--preset--color--accent-2);
+}
+
+.is-style-sudofolio-panel {
+	background-color: var(--wp--preset--color--accent-2);
+}
