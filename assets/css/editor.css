@@ -1,12 +1,69 @@
 /*
- * Editor only. Posts without a featured image show a sample symbol here,
- * because the real one is chosen when the page is viewed.
+ * Editor only. Real symbols are chosen when a page is viewed, so posts
+ * without a featured image show sample symbols here.
  */
 
 .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) {
+	align-items: center;
+	background-color: var(--wp--preset--color--accent-2);
+	color: var(--wp--preset--color--ink);
+	container-type: size;
+	display: flex;
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 700;
+	justify-content: center;
+	line-height: 1;
+	overflow: hidden;
+	position: relative;
+}
+
+.wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) > * {
+	inset: 0;
+	opacity: 0;
+	position: absolute;
+}
+
+.wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img))::before {
+	content: "#";
+	font-size: min(80cqh, 56cqw);
+}
+
+.wp-block-post:nth-child(5n + 2) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) {
+	background-color: var(--wp--preset--color--accent-1);
+}
+
+.wp-block-post:nth-child(5n + 2) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img))::before {
+	content: "&&";
+}
+
+.wp-block-post:nth-child(5n + 3) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) {
+	background-color: var(--wp--preset--color--accent-3);
+}
+
+.wp-block-post:nth-child(5n + 3) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img))::before {
+	content: "?";
+}
+
+.wp-block-post:nth-child(5n + 4) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) {
+	background-color: var(--wp--preset--color--accent-4);
+}
+
+.wp-block-post:nth-child(5n + 4) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img))::before {
+	content: "~/";
+}
+
+.wp-block-post:nth-child(5n + 5) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img)) {
+	background-color: var(--wp--preset--color--accent-5);
+}
+
+.wp-block-post:nth-child(5n + 5) .wp-block-post-featured-image[class*="is-style-sudofolio-"]:not(:has(img))::before {
+	content: "=>";
+}
+
+.wp-block-group.is-style-sudofolio-panel {
 	background-color: var(--wp--preset--color--accent-2);
 }
 
-.is-style-sudofolio-panel {
-	background-color: var(--wp--preset--color--accent-2);
+.wp-block-group.is-style-sudofolio-panel > .wp-block-post-featured-image.is-style-sudofolio-cover:not(:has(img)) {
+	background-color: transparent;
 }
