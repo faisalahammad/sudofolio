@@ -78,3 +78,30 @@ if ( ! function_exists( 'sudofolio_exclude_projects_from_post_navigation' ) ) {
 }
 add_filter( 'get_previous_post_excluded_terms', 'sudofolio_exclude_projects_from_post_navigation' );
 add_filter( 'get_next_post_excluded_terms', 'sudofolio_exclude_projects_from_post_navigation' );
+
+if ( ! function_exists( 'sudofolio_exclude_categories_from_query_loop' ) ) {
+	/**
+	 * Applies the excluded categories of a Query Loop block in older WordPress versions.
+	 *
+	 * Older versions ignore the "exclude" part of the block's taxonomy settings.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param array    $query Query arguments.
+	 * @param WP_Block $block Block instance.
+	 * @return array
+	 */
+	function sudofolio_exclude_categories_from_query_loop( $query, $block ) {
+		if ( empty( $block->context['query']['taxQuery']['exclude']['category'] ) ) {
+			return $query;
+		}
+
+		$excluded = wp_parse_id_list( $block->context['query']['taxQuery']['exclude']['category'] );
+		$current  = isset( $query['category__not_in'] ) ? (array) $query['category__not_in'] : array();
+
+		$query['category__not_in'] = array_unique( array_merge( $current, $excluded ) );
+
+		return $query;
+	}
+}
+add_filter( 'query_loop_block_query_vars', 'sudofolio_exclude_categories_from_query_loop', 10, 2 );
