@@ -48,7 +48,7 @@ if ( $sudofolio_category ) {
 <div class="wp-block-group is-style-sudofolio-panel"><!-- wp:post-featured-image {"className":"is-style-sudofolio-tile"} /-->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.25rem"},"layout":{"selfStretch":"fill","flexSize":null}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:post-title {"level":3,"isLink":true,"style":{"typography":{"fontStyle":"normal","fontWeight":"500"}},"fontSize":"title"} /-->
+<div class="wp-block-group"><!-- wp:post-title {"level":3,"isLink":true,"style":{"typography":{"fontStyle":"normal","fontWeight":"500"}}} /-->
 
 <!-- wp:post-excerpt {"moreText":"","excerptLength":24} /--></div>
 <!-- /wp:group -->

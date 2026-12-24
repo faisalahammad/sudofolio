@@ -1,12 +1,7 @@
 <!-- wp:template-part {"slug":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group"><!-- wp:query {"query":{"perPage":10,"postType":"post","inherit":true},"align":"wide"} -->
-<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"is-style-sudofolio-staggered"} -->
-<!-- wp:post-featured-image {"className":"is-style-sudofolio-cover"} /-->
-<!-- wp:post-title {"isLink":true} /-->
-<!-- /wp:post-template --></div>
-<!-- /wp:query --></main>
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:pattern {"slug":"sudofolio/post-rows"} /--></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer"} /-->
