@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require get_template_directory() . '/inc/block-styles.php';
+require get_template_directory() . '/inc/queries.php';
 require get_template_directory() . '/inc/symbols.php';
 
 if ( ! function_exists( 'sudofolio_setup' ) ) {

@@ -29,6 +29,10 @@ if ( ! function_exists( 'sudofolio_register_block_styles' ) ) {
 			'core/post-template'       => array(
 				'sudofolio-staggered' => __( 'Staggered', 'sudofolio' ),
 				'sudofolio-rows'      => __( 'Ruled rows', 'sudofolio' ),
+				'sudofolio-lead'      => __( 'Ruled rows, large first post', 'sudofolio' ),
+			),
+			'core/categories'          => array(
+				'sudofolio-inline' => __( 'In a line', 'sudofolio' ),
 			),
 		);
 
