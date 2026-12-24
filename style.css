@@ -21,6 +21,25 @@ Sudofolio is distributed under the terms of the GNU GPL.
 body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	overflow-wrap: break-word;
+}
+
+/* Keep older content, embeds and long words inside the page. */
+:where(iframe, embed, object, video, .wp-caption) {
+	max-width: 100%;
+}
+
+.wp-caption {
+	max-width: 100%;
+}
+
+.wp-caption img {
+	height: auto;
+	max-width: 100%;
+}
+
+:where(pre, .wp-block-table) {
+	overflow-x: auto;
 }
 
 a {
@@ -484,6 +503,8 @@ select {
 	box-sizing: border-box;
 	color: var(--wp--preset--color--ink);
 	flex: 1 1 18rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	padding: var(--wp--preset--spacing--40);
 	position: relative;
 }
@@ -548,8 +569,29 @@ select {
 	margin: 0;
 }
 
-.wp-block-comment-content {
+/* Deep replies stop moving to the right on small screens. */
+@media (max-width: 781px) {
+
+	.wp-block-comment-template ol ol ol {
+		padding-inline-start: 0;
+	}
+}
+
+.wp-block-comment-template .wp-block-group {
+	min-width: 0;
+}
+
+.wp-block-comment-template .wp-block-avatar {
+	flex: none;
+}
+
+:is(.wp-block-comment-content, .wp-block-comment-author-name) {
 	overflow-wrap: anywhere;
+	overflow-x: auto;
+}
+
+.comment-reply-title {
+	font-size: var(--wp--preset--font-size--title);
 }
 
 .comment-respond {
