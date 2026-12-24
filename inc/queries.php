@@ -54,3 +54,27 @@ if ( ! function_exists( 'sudofolio_separate_projects' ) ) {
 	}
 }
 add_action( 'pre_get_posts', 'sudofolio_separate_projects' );
+
+if ( ! function_exists( 'sudofolio_exclude_projects_from_post_navigation' ) ) {
+	/**
+	 * Keeps projects out of the previous and next links on blog posts.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param int[]|string $excluded_terms Term IDs to leave out.
+	 * @return int[]|string
+	 */
+	function sudofolio_exclude_projects_from_post_navigation( $excluded_terms ) {
+		$category = get_category_by_slug( 'projects' );
+		if ( ! $category || has_category( $category->term_id ) ) {
+			return $excluded_terms;
+		}
+
+		$excluded_terms   = is_array( $excluded_terms ) ? $excluded_terms : wp_parse_id_list( $excluded_terms );
+		$excluded_terms[] = $category->term_id;
+
+		return $excluded_terms;
+	}
+}
+add_filter( 'get_previous_post_excluded_terms', 'sudofolio_exclude_projects_from_post_navigation' );
+add_filter( 'get_next_post_excluded_terms', 'sudofolio_exclude_projects_from_post_navigation' );

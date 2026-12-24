@@ -68,15 +68,19 @@ if ( ! function_exists( 'sudofolio_render_symbol' ) ) {
 		}
 
 		$class_name = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
-		if ( ! preg_match( '/\bis-style-sudofolio-(cover|tile)\b/', $class_name, $matches ) ) {
+		if ( ! preg_match( '/\bis-style-sudofolio-(cover|tile)\b/', $class_name ) ) {
 			return $block_content;
 		}
 
-		$symbol = sudofolio_get_symbol( $instance->context['postId'] );
+		$symbol  = sudofolio_get_symbol( $instance->context['postId'] );
+		$classes = 'wp-block-post-featured-image sudofolio-symbol ' . $class_name;
+		if ( ! empty( $block['attrs']['align'] ) ) {
+			$classes .= ' align' . $block['attrs']['align'];
+		}
 
 		return sprintf(
-			'<div class="wp-block-post-featured-image is-style-sudofolio-%1$s sudofolio-symbol sudofolio-accent-%2$d" style="--sudofolio-shift:%3$s" aria-hidden="true"><span class="sudofolio-symbol__glyph%4$s">%5$s</span></div>',
-			esc_attr( $matches[1] ),
+			'<div class="%1$s sudofolio-accent-%2$d" style="--sudofolio-shift:%3$s" aria-hidden="true"><span class="sudofolio-symbol__glyph%4$s">%5$s</span></div>',
+			esc_attr( $classes ),
 			absint( $symbol['accent'] ),
 			esc_attr( $symbol['shift'] ),
 			1 === strlen( $symbol['glyph'] ) ? ' is-single' : '',

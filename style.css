@@ -443,3 +443,135 @@ select {
 		grid-row: 1 / -1;
 	}
 }
+
+/* Single posts and projects
+--------------------------------------------- */
+
+.wp-block-post-content > :is(h2, h3, h4):not(:first-child) {
+	margin-top: 1.6em;
+}
+
+.is-style-sudofolio-panel > .sudofolio-panel-text {
+	flex: 7 1 20rem;
+	min-width: 0;
+}
+
+.is-style-sudofolio-panel > .wp-block-post-featured-image.is-style-sudofolio-cover {
+	flex: 3 1 12rem;
+	height: clamp(11rem, 26vw, 23rem);
+	width: auto;
+}
+
+.is-style-sudofolio-panel > .is-style-sudofolio-cover .sudofolio-symbol__glyph {
+	font-size: min(88cqh, 60cqw);
+}
+
+.is-style-sudofolio-panel > .is-style-sudofolio-cover .sudofolio-symbol__glyph.is-single {
+	font-size: min(96cqh, 120cqw);
+}
+
+.wp-block-post-featured-image.sudofolio-cover-large {
+	height: clamp(16rem, 44vw, 38rem);
+}
+
+.sudofolio-project-summary {
+	color: inherit;
+	max-width: 26em;
+}
+
+.sudofolio-post-nav > .wp-block-post-navigation-link {
+	background-color: var(--wp--preset--color--accent-1);
+	box-sizing: border-box;
+	color: var(--wp--preset--color--ink);
+	flex: 1 1 18rem;
+	padding: var(--wp--preset--spacing--40);
+	position: relative;
+}
+
+.sudofolio-post-nav > .post-navigation-link-next {
+	background-color: var(--wp--preset--color--accent-4);
+}
+
+.sudofolio-post-nav > .wp-block-post-navigation-link:empty {
+	display: none;
+}
+
+.sudofolio-post-nav .post-navigation-link__label {
+	display: block;
+	margin-bottom: 0.6rem;
+}
+
+.sudofolio-post-nav a {
+	display: block;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--title);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	text-decoration: none;
+}
+
+.sudofolio-post-nav a:hover {
+	text-decoration: underline;
+}
+
+/* The whole panel is clickable. */
+.sudofolio-post-nav a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.sudofolio-post-nav a:focus-visible {
+	outline: 0;
+}
+
+.sudofolio-post-nav a:focus-visible::after {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 4px;
+}
+
+/* Comments
+--------------------------------------------- */
+
+.wp-block-comment-template {
+	list-style: none;
+	padding: 0;
+}
+
+.wp-block-comment-template ol {
+	list-style: none;
+	padding-inline-start: clamp(1rem, 5vw, 4.5rem);
+}
+
+.wp-block-comment-template li {
+	margin: 0;
+}
+
+.wp-block-comment-content {
+	overflow-wrap: anywhere;
+}
+
+.comment-respond {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.comment-form label {
+	display: block;
+	font-weight: 500;
+	margin-bottom: 0.35rem;
+}
+
+.comment-form :is(input:not([type="submit"], [type="checkbox"]), textarea) {
+	width: 100%;
+}
+
+.comment-form .comment-form-cookies-consent {
+	align-items: baseline;
+	display: flex;
+	gap: 0.6rem;
+}
+
+.comment-form .comment-form-cookies-consent label {
+	font-weight: 400;
+}
