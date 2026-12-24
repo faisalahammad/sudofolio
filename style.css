@@ -80,6 +80,37 @@ kbd {
 	white-space: pre;
 }
 
+/* Alignment and quotes in content from the classic editor. */
+:where(p, li, dd) > :is(img, a).alignleft,
+.wp-block-post-content .wp-caption.alignleft {
+	float: left;
+	margin-inline-end: 1.5rem;
+}
+
+:where(p, li, dd) > :is(img, a).alignright,
+.wp-block-post-content .wp-caption.alignright {
+	float: right;
+	margin-inline-start: 1.5rem;
+}
+
+:where(p) > :is(img, a).aligncenter {
+	display: block;
+	margin-inline: auto;
+}
+
+.wp-block-post-content > blockquote:not([class]) {
+	border-block: 2px solid currentcolor;
+	padding-block: 1.5rem;
+}
+
+.wp-block-post-content > blockquote:not([class]) > * {
+	margin-block: 0 1em;
+}
+
+.wp-block-post-content > blockquote:not([class]) > :last-child {
+	margin-block-end: 0;
+}
+
 /* The header, main content and footer sit directly against each other. */
 .wp-site-blocks > * {
 	margin-block-start: 0;
