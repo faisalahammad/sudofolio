@@ -130,7 +130,7 @@ kbd {
 }
 
 .is-style-sudofolio-tile .sudofolio-symbol__glyph {
-	font-size: min(50cqh, 50cqw);
+	font-size: min(46cqh, 46cqw);
 }
 
 /* Symbol panel: a colored area with text on one side and the symbol on the other. */
@@ -174,4 +174,171 @@ kbd {
 
 .is-style-sudofolio-braces > * {
 	margin-block: 0;
+}
+
+/* Post lists
+--------------------------------------------- */
+
+.wp-block-post-template[class*="is-style-sudofolio-"] {
+	list-style: none;
+	margin-block: 0;
+	padding: 0;
+}
+
+.wp-block-post-excerpt,
+.wp-block-post-template .wp-block-post-date {
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-post-excerpt__excerpt {
+	margin: 0;
+	max-width: 38em;
+}
+
+/* Two uneven columns that swap sides on every row. */
+.wp-block-post-template.is-style-sudofolio-staggered {
+	display: grid;
+	gap: 2.75rem 1.5rem;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.is-style-sudofolio-staggered > .wp-block-post {
+	grid-column: span 12;
+	margin: 0;
+}
+
+@media (min-width: 782px) {
+
+	.is-style-sudofolio-staggered > .wp-block-post {
+		grid-column: span 5;
+	}
+
+	.is-style-sudofolio-staggered > .wp-block-post:nth-child(4n + 1),
+	.is-style-sudofolio-staggered > .wp-block-post:nth-child(4n) {
+		grid-column: span 7;
+	}
+}
+
+/* Rows divided by rules. Each row is a symbol panel without its color. */
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) > .wp-block-post {
+	border-top: 2px solid currentcolor;
+	margin: 0;
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .wp-block-group.is-style-sudofolio-panel {
+	background-color: transparent;
+	color: inherit;
+	gap: 0.25rem clamp(1rem, 2.4vw, 2rem);
+	padding: 1.5rem 0;
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .is-style-sudofolio-panel > .wp-block-group {
+	min-width: 0;
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .sudofolio-symbol.sudofolio-accent-1 {
+	background-color: var(--wp--preset--color--accent-1);
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .sudofolio-symbol.sudofolio-accent-2 {
+	background-color: var(--wp--preset--color--accent-2);
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .sudofolio-symbol.sudofolio-accent-3 {
+	background-color: var(--wp--preset--color--accent-3);
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .sudofolio-symbol.sudofolio-accent-4 {
+	background-color: var(--wp--preset--color--accent-4);
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .sudofolio-symbol.sudofolio-accent-5 {
+	background-color: var(--wp--preset--color--accent-5);
+}
+
+:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .wp-block-post-date {
+	flex: none;
+	padding-top: 0.35rem;
+}
+
+@media (max-width: 781px) {
+
+	:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .wp-block-group.is-style-sudofolio-panel {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+	}
+
+	:is(.is-style-sudofolio-rows, .is-style-sudofolio-lead) .wp-block-post-date {
+		grid-column: 2;
+		padding-top: 0;
+	}
+}
+
+/* Categories in a line
+--------------------------------------------- */
+
+.wp-block-categories.is-style-sudofolio-inline {
+	display: flex;
+	flex-wrap: wrap;
+	font-weight: 500;
+	gap: 0.25rem 1.75rem;
+	list-style: none;
+	margin-bottom: var(--wp--preset--spacing--40);
+	padding: 0;
+}
+
+.wp-block-categories.is-style-sudofolio-inline a {
+	display: inline-block;
+	padding-block: 0.5rem;
+	text-decoration: none;
+}
+
+.wp-block-categories.is-style-sudofolio-inline a:hover,
+.wp-block-categories.is-style-sudofolio-inline .current-cat a {
+	text-decoration: underline;
+}
+
+/* Pagination
+--------------------------------------------- */
+
+.wp-block-query-pagination a {
+	padding-block: 0.5rem;
+}
+
+.wp-block-query-pagination .page-numbers {
+	align-items: center;
+	display: inline-flex;
+	height: 2.75rem;
+	justify-content: center;
+	min-width: 2.75rem;
+	padding: 0;
+}
+
+.wp-block-query-pagination .page-numbers.current {
+	background-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+/* Forms
+--------------------------------------------- */
+
+input:where([type="text"], [type="email"], [type="url"], [type="search"], [type="password"], [type="tel"], [type="number"]),
+textarea,
+select {
+	background-color: var(--wp--preset--color--base);
+	border: 2px solid currentcolor;
+	border-radius: 0;
+	box-sizing: border-box;
+	color: inherit;
+	font: inherit;
+	min-height: 3.25rem;
+	padding: 0.7rem 1rem;
+}
+
+.wp-block-search .wp-block-search__label {
+	font-weight: 500;
+}
+
+.wp-block-search .wp-block-search__input {
+	border: 2px solid currentcolor;
 }
