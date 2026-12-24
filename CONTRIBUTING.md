@@ -38,6 +38,18 @@ composer fix   # fixes what it can
 
 GitHub runs the same checks on every pull request.
 
+## Build the zip
+
+```sh
+npm run build
+```
+
+This checks that the version numbers match, then writes `dist/sudofolio.zip`. The zip holds only the files that ship with the theme, so you can upload it to a site or to WordPress.org.
+
+## Use an AI assistant
+
+`AGENTS.md` describes the project for coding assistants. Claude Code reads it through `CLAUDE.md`. Read and test what an assistant writes before you open a pull request, because you are responsible for it.
+
 ## Rules that keep the theme in the WordPress.org directory
 
 - Use core blocks only. No custom blocks, shortcodes or post types.
