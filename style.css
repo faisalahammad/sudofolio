@@ -635,7 +635,8 @@ select {
 	margin-bottom: 0.35rem;
 }
 
-.comment-form :is(input:not([type="submit"], [type="checkbox"]), textarea) {
+.wp-block-post-comments-form .comment-form :is(input:not([type="submit"], [type="checkbox"]), textarea) {
+	border: 2px solid currentcolor;
 	width: 100%;
 }
 
